@@ -1,45 +1,16 @@
-# Five-Nines pipeline run record
+## Sandbox validation
 
-**Run date:** 2026-12-07  
-**Sandbox staging directory:** `/mnt/data/five-nines`  
-**Target repository:** `ljrseals-dev/Five-Nines`  
-**Target branch:** `five-nines/mining-pipeline`
+The source snapshot has been staged for local validation. No local compiler or CMake run is claimed in this record. GitHub Actions is the authoritative recorded build result for the current branch head.
 
-## Staged project files
+- Branch: `five-nines/mining-pipeline`
+- Head: `8cf5dd4e0693e0f27d542d4be7dfda40cd32520d`
+- GitHub Actions run: [47926249407](https://github.com/ljrseals-dev/Five-Nines/actions/runs/47926249407) — success
+- Header compilation and test workflow: `make test`, `make headers`
 
-- `CMakeLists.txt`, `Makefile`, `.gitignore`, and `.github/workflows/mining.yml`
-- `include/five_nines/mining/`: KNN, RPROP, AdaBoost, NMF, and random forest public headers
-- `tests/mining_smoke.cpp`
-- `README.md`, `docs/MINING_PROVENANCE.md`, and this run record
-- `data/raw/.gitkeep` (no corpus payload checked in)
+## Scope
 
-All newly authored C++ and build files carry the repository's MIT SPDX header and attribution to Lewis James Seals Jr., Laila Star Seals, Lewis Seals Publishing L3C, and `ljrseals-dev`.
+The user-requested uploaded mining source archive was not available in the current conversation upload set or searched Library. No unidentified files were fabricated or silently imported. The tracked mining algorithms are independently authored clean-room C++20 implementations, not copied from upstream repositories.
 
-## Local validation evidence
+The source repositories `andrehacker/fu-pattern-rec` and `andrehacker/mapred` were inspected for provenance and license context. Neither showed a repository-wide root license in the inspected tree; the isolated `u10-nmf/license.txt` is a three-clause BSD-style notice for that exercise only. No upstream source code or dataset payload was copied. The Britannica fixture was excluded pending verification of redistribution rights.
 
-Environment: GNU C++ 14.2.0, CMake 3.31.6.
-
-Commands executed successfully in the sandbox:
-
-```sh
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --parallel
-ctest --test-dir build --output-on-failure
-```
-
-CTest result: `100% tests passed, 0 tests failed out of 1`.
-
-Each of the five public headers also passed an independent C++20 syntax-only compile with `-Wall -Wextra -Wpedantic -Werror`. The combined smoke test passed under AddressSanitizer and UndefinedBehaviorSanitizer.
-
-## Scope and limitations
-
-- The user-uploaded archive/files requested for this pipeline were not present in the current conversation upload set or the searched Library. No unidentified files were fabricated or silently imported.
-- The code here is clean-room C++20, not copied from `andrehacker/fu-pattern-rec` or `andrehacker/mapred`.
-- Upstream repositories do not show a repository-wide license in their inspected root trees; direct code imports are therefore excluded pending explicit license evidence.
-- The Britannica text fixture was not copied. The source repository's copy is 1,945,886 bytes, but the upstream rights notice must be checked before redistributing it.
-- RPROP is an optimizer primitive, not a complete neural-network trainer. The MapReduce/PACT codebase and corpus-ingestion pipeline remain unported.
-- Smoke tests establish compilation and basic behavior only; they do not establish research parity, production readiness, or algorithmic benchmark quality.
-
-## CI gate
-
-The GitHub Actions workflow runs `make test` and `make headers` on pull requests and pushes to `main` or `five-nines/**`. Do not merge until the destination repository's CI for the exact PR head is green.
+Smoke tests establish compilation and basic behavior only; they do not establish research parity, production readiness, or benchmark quality. RPROP is an optimizer primitive, not a complete neural-network trainer. Hadoop/PACT code and corpus-ingestion remain separate work items.
