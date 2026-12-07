@@ -1,0 +1,20 @@
+# Copyright (c) 2026 Lewis James Seals Jr. and Laila Star Seals.
+# Lewis Seals Publishing L3C | ljrseals-dev
+# SPDX-License-Identifier: MIT
+name: mining-ci
+on:
+  push:
+    branches: [main, 'five-nines/**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure, compile, and test
+        run: make test
+      - name: Compile each public header independently
+        run: make headers
