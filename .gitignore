@@ -1,0 +1,13 @@
+/build/
+/cmake-build-*/
+*.o
+*.a
+*.so
+*.dll
+*.exe
+*.pt
+*.pth
+*.ckpt
+*.model
+/data/raw/*
+!/data/raw/.gitkeep
